@@ -1,0 +1,35 @@
+@model IEnumerable<WebSegundocorte.Models.Libros>
+@{
+    ViewData["Title"] = "Libros";
+}
+
+<h2>Libros</h2>
+<p>
+    <a class="btn btn-primary" href="/Libros/Create">Crear nuevo</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Libreria</th>
+            <th>Tipo</th>
+            <th>Genero</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+    <tr>
+        <td>@item.LibroId</td>
+        <td>@item.Libreria?.Nombre</td>
+        <td>@item.Tipo</td>
+        <td>@item.Genero</td>
+        <td>
+            <a class="btn btn-sm btn-info" href="/Libros/Details/@item.LibroId">Details</a>
+            <a class="btn btn-sm btn-warning" href="/Libros/Edit/@item.LibroId">Edit</a>
+            <a class="btn btn-sm btn-danger" href="/Libros/Delete/@item.LibroId">Delete</a>
+        </td>
+    </tr>
+}
+    </tbody>
+</table>

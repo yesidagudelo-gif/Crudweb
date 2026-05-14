@@ -1,0 +1,22 @@
+@model WebSegundocorte.Models.Libros
+@{
+    ViewData["Title"] = "Crear Libro";
+}
+
+<h2>Crear Libro</h2>
+<form asp-action="Create" method="post">
+    <div class="mb-3">
+        <label asp-for="LibreriaId" class="form-label">Libreria</label>
+        <select asp-for="LibreriaId" class="form-select" asp-items="@(ViewData["LibreriaId"] as Microsoft.AspNetCore.Mvc.Rendering.SelectList)"></select>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Tipo" class="form-label"></label>
+        <input asp-for="Tipo" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Genero" class="form-label"></label>
+        <input asp-for="Genero" class="form-control" />
+    </div>
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a class="btn btn-secondary" href="/Libros">Cancelar</a>
+</form>

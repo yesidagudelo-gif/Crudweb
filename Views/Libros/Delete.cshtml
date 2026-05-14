@@ -1,0 +1,17 @@
+@model WebSegundocorte.Models.Libros
+@{
+    ViewData["Title"] = "Eliminar";
+}
+
+<h2>Eliminar Libro</h2>
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="LibroId" />
+    <p>¿Seguro que quieres eliminar este libro?</p>
+    <div>
+        <strong>@Model.Tipo</strong> - @Model.Genero
+    </div>
+    <div class="mt-3">
+        <button type="submit" class="btn btn-danger">Eliminar</button>
+        <a class="btn btn-secondary" href="/Libros">Cancelar</a>
+    </div>
+</form>
